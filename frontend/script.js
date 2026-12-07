@@ -13,61 +13,75 @@ const TOKEN_KEYS = [
     "hashiraUserToken"
 ];
 
-
-/* =========================================================
-   RANDOM BACKGROUND IMAGES
-   IMPORTANT:
-   These are ONLY section backgrounds.
-   They are NEVER added as products.
-   ========================================================= */
+/* ==========================================
+   HASHIRA - RANDOM FASHION BACKGROUNDS
+========================================== */
 
 const backgrounds = {
 
-    home: [
-        "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=90"
-    ],
-
     men: [
-        "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=2200&q=90"
+        "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85"
     ],
 
     women: [
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=2200&q=90"
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85"
     ],
 
     customize: [
-        "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=90"
+        "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1800&q=85"
     ],
 
     editorial: [
-        "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2200&q=90",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=90"
+        "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1800&q=85",
+        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85"
     ]
-
 };
 
 
-/* =========================================================
-   GLOBAL STATE
-   ========================================================= */
+/* RANDOM IMAGE SELECTOR */
 
-let products = [];
-let cart = [];
-let wishlist = [];
-
-let selectedProduct = null;
-let selectedSize = null;
+function randomImage(images) {
+    return images[Math.floor(Math.random() * images.length)];
+}
 
 
+/* SET BACKGROUND BY ID */
+
+function setBackgroundById(id, images) {
+
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const image = randomImage(images);
+
+    element.style.backgroundImage = `url("${image}")`;
+    element.style.backgroundSize = "cover";
+    element.style.backgroundPosition = "center";
+    element.style.backgroundRepeat = "no-repeat";
+}
+
+
+/* APPLY RANDOM BACKGROUNDS */
+
+function applyBackgrounds() {
+
+    setBackgroundById("menBackground", backgrounds.men);
+
+    setBackgroundById("womenBackground", backgrounds.women);
+
+    setBackgroundById("customizeBackground", backgrounds.customize);
+
+    setBackgroundById("editorialBackground", backgrounds.editorial);
+
+}
 /* =========================================================
    START
    ========================================================= */
@@ -1175,7 +1189,7 @@ function createProductCard(product) {
     let badges = "";
 
 
-    if (product.isNew) {
+    if (product.isNewArrival) {
 
         badges += `
             <span class="product-badge">

@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 
-
 /* =====================================================
    HASHIRA PRODUCT SCHEMA
 ===================================================== */
@@ -51,8 +50,7 @@ const productSchema = new mongoose.Schema(
                     "women"
                 ],
 
-                message:
-                    "Category must be men or women."
+                message: "Category must be men or women."
 
             },
 
@@ -164,9 +162,10 @@ const productSchema = new mongoose.Schema(
 
         /* =================================================
            NEW PRODUCT
+           Renamed from isNew to isNewArrival
         ================================================= */
 
-        isNew: {
+        isNewArrival: {
 
             type: Boolean,
 
@@ -220,8 +219,7 @@ const productSchema = new mongoose.Schema(
    EXPORT MODEL
 ===================================================== */
 
-module.exports =
-    mongoose.model(
-        "Product",
-        productSchema
-    );
+module.exports = mongoose.model(
+    "Product",
+    productSchema
+);

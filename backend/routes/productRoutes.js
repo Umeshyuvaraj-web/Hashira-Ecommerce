@@ -10,6 +10,51 @@ const {
 
 const router = express.Router();
 
+/* =====================================================
+   HELPER FUNCTIONS
+===================================================== */
+
+// Support old database records that use isNew.
+function normalizeProduct(product) {
+    const data = product.toObject
+        ? product.toObject()
+        : { ...product };
+
+    const isNewArrival =
+        data.isNewArrival !== undefined
+            ? data.isNewArrival
+            : Boolean(data.isNew);
+
+    delete data.isNew;
+
+    return {
+        ...data,
+        isNewArrival
+    };
+}
+
+// Strict Boolean validation.
+function parseBoolean(value) {
+    if (value === true || value === "true") {
+        return true;
+    }
+
+    if (value === false || value === "false") {
+        return false;
+    }
+
+    return null;
+}
+
+// Accept the new field and temporarily support
+// the old frontend field.
+function getNewArrivalValue(body) {
+    if (body.isNewArrival !== undefined) {
+        return body.isNewArrival;
+    }
+
+    return body.isNew;
+}
 
 /* =====================================================
    GET ALL PRODUCTS
@@ -18,42 +63,25 @@ const router = express.Router();
 ===================================================== */
 
 router.get("/", async (req, res) => {
-
     try {
+        const products = await Product.find()
+            .sort({ createdAt: -1 })
+            .lean();
 
-        const products =
-            await Product.find()
-                .sort({
-                    createdAt: -1
-                });
+        const formattedProducts =
+            products.map(normalizeProduct);
 
-        return res.status(200).json(
-            products
-        );
-
+        return res.status(200).json(formattedProducts);
     }
 
     catch (error) {
-
-        console.error(
-            "GET PRODUCTS ERROR:",
-            error
-        );
+        console.error("GET PRODUCTS ERROR:", error);
 
         return res.status(500).json({
-
-            message:
-                "Failed to fetch products.",
-
-            error:
-                error.message
-
+            message: "Failed to fetch products."
         });
-
     }
-
 });
-
 
 /* =====================================================
    GET SINGLE PRODUCT
@@ -62,70 +90,36 @@ router.get("/", async (req, res) => {
 ===================================================== */
 
 router.get("/:id", async (req, res) => {
-
     try {
-
-        if (
-            !mongoose.Types.ObjectId.isValid(
-                req.params.id
-            )
-        ) {
-
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({
-
-                message:
-                    "Invalid product ID."
-
+                message: "Invalid product ID."
             });
-
         }
 
-
-        const product =
-            await Product.findById(
-                req.params.id
-            );
-
+        const product = await Product.findById(
+            req.params.id
+        ).lean();
 
         if (!product) {
-
             return res.status(404).json({
-
-                message:
-                    "Product not found."
-
+                message: "Product not found."
             });
-
         }
 
-
         return res.status(200).json(
-            product
+            normalizeProduct(product)
         );
-
     }
 
     catch (error) {
-
-        console.error(
-            "GET SINGLE PRODUCT ERROR:",
-            error
-        );
+        console.error("GET SINGLE PRODUCT ERROR:", error);
 
         return res.status(500).json({
-
-            message:
-                "Failed to fetch product.",
-
-            error:
-                error.message
-
+            message: "Failed to fetch product."
         });
-
     }
-
 });
-
 
 /* =====================================================
    CREATE PRODUCT
@@ -138,32 +132,7 @@ router.post(
     protect,
     adminOnly,
     async (req, res) => {
-
         try {
-
-            console.log(
-                "\n=========================================="
-            );
-
-            console.log(
-                "CREATE PRODUCT REQUEST"
-            );
-
-            console.log(
-                "ADMIN:",
-                req.user
-            );
-
-            console.log(
-                "REQUEST BODY:",
-                req.body
-            );
-
-            console.log(
-                "=========================================="
-            );
-
-
             const {
                 name,
                 category,
@@ -173,409 +142,192 @@ router.post(
                 sizes,
                 description,
                 image,
-                isNew,
                 featured,
                 sale
             } = req.body;
 
+            const newArrivalValue =
+                getNewArrivalValue(req.body);
 
-            /* =========================================
-               REQUIRED FIELDS
-            ========================================= */
-
-            if (!name) {
-
-                return res.status(400).json({
-
-                    message:
-                        "Product name is required."
-
-                });
-
-            }
-
-
-            if (!category) {
-
-                return res.status(400).json({
-
-                    message:
-                        "Product category is required."
-
-                });
-
-            }
-
+            // REQUIRED FIELDS
 
             if (
-                price === undefined ||
-                price === ""
+                typeof name !== "string" ||
+                !name.trim()
             ) {
-
                 return res.status(400).json({
-
-                    message:
-                        "Product price is required."
-
+                    message: "Product name is required."
                 });
-
             }
 
+            if (!category) {
+                return res.status(400).json({
+                    message: "Product category is required."
+                });
+            }
 
-            /* =========================================
-               CATEGORY
-            ========================================= */
+            if (price === undefined || price === "") {
+                return res.status(400).json({
+                    message: "Product price is required."
+                });
+            }
+
+            // CATEGORY
 
             const cleanCategory =
-                String(category)
-                    .trim()
-                    .toLowerCase();
-
+                String(category).trim().toLowerCase();
 
             if (
                 cleanCategory !== "men" &&
                 cleanCategory !== "women"
             ) {
-
                 return res.status(400).json({
-
-                    message:
-                        "Category must be men or women.",
-
-                    receivedCategory:
-                        cleanCategory
-
+                    message: "Category must be men or women."
                 });
-
             }
 
+            // PRICE
 
-            /* =========================================
-               PRICE
-            ========================================= */
-
-            const cleanPrice =
-                Number(price);
-
+            const cleanPrice = Number(price);
 
             if (
-                Number.isNaN(
-                    cleanPrice
-                ) ||
+                !Number.isFinite(cleanPrice) ||
                 cleanPrice < 0
             ) {
-
                 return res.status(400).json({
-
-                    message:
-                        "Please enter a valid price.",
-
-                    receivedPrice:
-                        price
-
+                    message: "Please enter a valid price."
                 });
-
             }
 
-
-            /* =========================================
-               STOCK
-            ========================================= */
+            // STOCK
 
             const cleanStock =
-                stock === undefined ||
-                stock === ""
+                stock === undefined || stock === ""
                     ? 0
                     : Number(stock);
 
-
             if (
-                Number.isNaN(
-                    cleanStock
-                ) ||
+                !Number.isSafeInteger(cleanStock) ||
                 cleanStock < 0
             ) {
-
                 return res.status(400).json({
-
-                    message:
-                        "Please enter valid stock.",
-
-                    receivedStock:
-                        stock
-
+                    message: "Stock must be a non-negative whole number."
                 });
-
             }
 
-
-            /* =========================================
-               SIZES
-            ========================================= */
+            // SIZES
 
             let cleanSizes = [];
 
+            if (sizes !== undefined) {
+                if (!Array.isArray(sizes)) {
+                    return res.status(400).json({
+                        message: "Sizes must be an array."
+                    });
+                }
 
-            if (
-                Array.isArray(sizes)
-            ) {
-
-                cleanSizes =
-                    sizes
-                        .map(
-                            size =>
-                                String(size)
-                                    .trim()
-                        )
-                        .filter(
-                            size =>
-                                size.length > 0
-                        );
-
+                cleanSizes = sizes
+                    .map(size => String(size).trim())
+                    .filter(size => size.length > 0);
             }
 
+            // BOOLEAN VALUES
 
-            /* =========================================
-               TYPE
-            ========================================= */
-
-            const cleanType =
-                type
-                    ? String(type)
-                        .trim()
-                    : "Clothing";
-
-
-            /* =========================================
-               DESCRIPTION
-            ========================================= */
-
-            const cleanDescription =
-                description
-                    ? String(description)
-                        .trim()
-                    : "";
-
-
-            /* =========================================
-               IMAGE
-            ========================================= */
-
-            const cleanImage =
-                image
-                    ? String(image)
-                        .trim()
-                    : "";
-
-
-            /* =========================================
-               BOOLEAN VALUES
-            ========================================= */
-
-            const cleanIsNew =
-                Boolean(isNew);
-
+            const cleanIsNewArrival =
+                newArrivalValue === undefined
+                    ? false
+                    : parseBoolean(newArrivalValue);
 
             const cleanFeatured =
-                Boolean(featured);
-
+                featured === undefined
+                    ? false
+                    : parseBoolean(featured);
 
             const cleanSale =
-                Boolean(sale);
+                sale === undefined
+                    ? false
+                    : parseBoolean(sale);
 
+            if (
+                cleanIsNewArrival === null ||
+                cleanFeatured === null ||
+                cleanSale === null
+            ) {
+                return res.status(400).json({
+                    message: "Invalid Boolean product value."
+                });
+            }
 
-            /* =========================================
-               PRODUCT DATA
-            ========================================= */
+            // PRODUCT DATA
 
             const productData = {
+                name: name.trim(),
 
-                name:
-                    String(name)
-                        .trim(),
+                category: cleanCategory,
 
-                category:
-                    cleanCategory,
+                type: type
+                    ? String(type).trim()
+                    : "Clothing",
 
-                type:
-                    cleanType,
+                price: cleanPrice,
 
-                price:
-                    cleanPrice,
+                stock: cleanStock,
 
-                stock:
-                    cleanStock,
+                sizes: cleanSizes,
 
-                sizes:
-                    cleanSizes,
+                description: description
+                    ? String(description).trim()
+                    : "",
 
-                description:
-                    cleanDescription,
+                image: image
+                    ? String(image).trim()
+                    : "",
 
-                image:
-                    cleanImage,
+                isNewArrival: cleanIsNewArrival,
 
-                isNew:
-                    cleanIsNew,
+                featured: cleanFeatured,
 
-                featured:
-                    cleanFeatured,
-
-                sale:
-                    cleanSale
-
+                sale: cleanSale
             };
 
+            // CREATE PRODUCT
+
+            const product = await Product.create(productData);
 
             console.log(
-                "PRODUCT DATA:",
-                productData
-            );
-
-
-            /* =========================================
-               CREATE PRODUCT
-            ========================================= */
-
-            const product =
-                await Product.create(
-                    productData
-                );
-
-
-            console.log(
-                "=========================================="
-            );
-
-            console.log(
-                "PRODUCT CREATED SUCCESSFULLY"
-            );
-
-            console.log(
-                "PRODUCT ID:",
+                "PRODUCT CREATED:",
                 product._id
             );
 
-            console.log(
-                "PRODUCT NAME:",
-                product.name
-            );
-
-            console.log(
-                "==========================================\n"
-            );
-
-
             return res.status(201).json({
+                success: true,
 
-                success:
-                    true,
+                message: "Product created successfully.",
 
-                message:
-                    "Product created successfully.",
-
-                product:
-                    product
-
+                product: normalizeProduct(product)
             });
-
         }
 
         catch (error) {
+            console.error("CREATE PRODUCT ERROR:", error);
 
-            console.error(
-                "\n=========================================="
-            );
-
-            console.error(
-                "CREATE PRODUCT ERROR"
-            );
-
-            console.error(
-                "ERROR NAME:",
-                error.name
-            );
-
-            console.error(
-                "ERROR MESSAGE:",
-                error.message
-            );
-
-            console.error(
-                "FULL ERROR:",
-                error
-            );
-
-
-            if (
-                error.errors
-            ) {
-
-                console.error(
-                    "VALIDATION ERRORS:"
-                );
-
-
-                Object.keys(
-                    error.errors
-                ).forEach(
-                    field => {
-
-                        console.error(
-                            field,
-                            "=>",
-                            error.errors[field].message
-                        );
-
-                    }
-                );
-
+            if (error.name === "ValidationError") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Product validation failed.",
+                    details: Object.values(error.errors).map(
+                        item => item.message
+                    )
+                });
             }
 
-
-            console.error(
-                "==========================================\n"
-            );
-
-
             return res.status(500).json({
-
-                success:
-                    false,
-
-                message:
-                    error.message ||
-                    "Failed to create product.",
-
-                error:
-                    error.name ||
-                    "UnknownError",
-
-                details:
-                    error.errors
-                        ? Object.keys(
-                            error.errors
-                        ).map(
-                            field => ({
-
-                                field:
-                                    field,
-
-                                message:
-                                    error.errors[field]
-                                        .message
-
-                            })
-                        )
-                        : null
-
+                success: false,
+                message: "Failed to create product."
             });
-
         }
-
     }
 );
-
 
 /* =====================================================
    UPDATE PRODUCT
@@ -588,356 +340,226 @@ router.put(
     protect,
     adminOnly,
     async (req, res) => {
-
         try {
-
-            if (
-                !mongoose.Types.ObjectId.isValid(
-                    req.params.id
-                )
-            ) {
-
+            if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
                 return res.status(400).json({
-
-                    message:
-                        "Invalid product ID."
-
+                    message: "Invalid product ID."
                 });
-
             }
 
-
-            const existingProduct =
-                await Product.findById(
-                    req.params.id
-                );
-
+            const existingProduct = await Product.findById(
+                req.params.id
+            );
 
             if (!existingProduct) {
-
                 return res.status(404).json({
-
-                    message:
-                        "Product not found."
-
+                    message: "Product not found."
                 });
-
             }
-
 
             const updateData = {};
 
+            // NAME
 
-            /* NAME */
+            if (req.body.name !== undefined) {
+                if (
+                    typeof req.body.name !== "string" ||
+                    !req.body.name.trim()
+                ) {
+                    return res.status(400).json({
+                        message: "Invalid product name."
+                    });
+                }
 
-            if (
-                req.body.name !== undefined
-            ) {
-
-                updateData.name =
-                    String(
-                        req.body.name
-                    ).trim();
-
+                updateData.name = req.body.name.trim();
             }
 
+            // CATEGORY
 
-            /* CATEGORY */
-
-            if (
-                req.body.category !== undefined
-            ) {
-
+            if (req.body.category !== undefined) {
                 const category =
-                    String(
-                        req.body.category
-                    )
+                    String(req.body.category)
                         .trim()
                         .toLowerCase();
-
 
                 if (
                     category !== "men" &&
                     category !== "women"
                 ) {
-
                     return res.status(400).json({
-
-                        message:
-                            "Category must be men or women."
-
+                        message: "Category must be men or women."
                     });
-
                 }
 
-
-                updateData.category =
-                    category;
-
+                updateData.category = category;
             }
 
+            // TYPE
 
-            /* TYPE */
-
-            if (
-                req.body.type !== undefined
-            ) {
-
+            if (req.body.type !== undefined) {
                 updateData.type =
-                    String(
-                        req.body.type
-                    ).trim();
-
+                    String(req.body.type).trim();
             }
 
+            // PRICE
 
-            /* PRICE */
-
-            if (
-                req.body.price !== undefined
-            ) {
-
-                const price =
-                    Number(
-                        req.body.price
-                    );
-
+            if (req.body.price !== undefined) {
+                const price = Number(req.body.price);
 
                 if (
-                    Number.isNaN(price) ||
+                    !Number.isFinite(price) ||
                     price < 0
                 ) {
-
                     return res.status(400).json({
-
-                        message:
-                            "Please enter a valid price."
-
+                        message: "Please enter a valid price."
                     });
-
                 }
 
-
-                updateData.price =
-                    price;
-
+                updateData.price = price;
             }
 
+            // STOCK
 
-            /* STOCK */
-
-            if (
-                req.body.stock !== undefined
-            ) {
-
-                const stock =
-                    Number(
-                        req.body.stock
-                    );
-
+            if (req.body.stock !== undefined) {
+                const stock = Number(req.body.stock);
 
                 if (
-                    Number.isNaN(stock) ||
+                    !Number.isSafeInteger(stock) ||
                     stock < 0
                 ) {
-
                     return res.status(400).json({
-
-                        message:
-                            "Please enter valid stock."
-
+                        message: "Stock must be a non-negative whole number."
                     });
-
                 }
 
-
-                updateData.stock =
-                    stock;
-
+                updateData.stock = stock;
             }
 
+            // SIZES
 
-            /* SIZES */
-
-            if (
-                req.body.sizes !== undefined
-            ) {
-
-                if (
-                    !Array.isArray(
-                        req.body.sizes
-                    )
-                ) {
-
+            if (req.body.sizes !== undefined) {
+                if (!Array.isArray(req.body.sizes)) {
                     return res.status(400).json({
-
-                        message:
-                            "Sizes must be an array."
-
+                        message: "Sizes must be an array."
                     });
-
                 }
 
-
-                updateData.sizes =
-                    req.body.sizes
-                        .map(
-                            size =>
-                                String(size)
-                                    .trim()
-                        )
-                        .filter(
-                            size =>
-                                size.length > 0
-                        );
-
+                updateData.sizes = req.body.sizes
+                    .map(size => String(size).trim())
+                    .filter(size => size.length > 0);
             }
 
+            // DESCRIPTION
 
-            /* DESCRIPTION */
-
-            if (
-                req.body.description !== undefined
-            ) {
-
+            if (req.body.description !== undefined) {
                 updateData.description =
-                    String(
-                        req.body.description
-                    ).trim();
-
+                    String(req.body.description).trim();
             }
 
+            // IMAGE
 
-            /* IMAGE */
-
-            if (
-                req.body.image !== undefined
-            ) {
-
+            if (req.body.image !== undefined) {
                 updateData.image =
-                    String(
-                        req.body.image
-                    ).trim();
-
+                    String(req.body.image).trim();
             }
 
+            // NEW ARRIVAL
+            // Supports both old and new frontend field names.
 
-            /* IS NEW */
+            const newArrivalValue =
+                getNewArrivalValue(req.body);
 
-            if (
-                req.body.isNew !== undefined
-            ) {
+            if (newArrivalValue !== undefined) {
+                const cleanValue =
+                    parseBoolean(newArrivalValue);
 
-                updateData.isNew =
-                    Boolean(
-                        req.body.isNew
-                    );
+                if (cleanValue === null) {
+                    return res.status(400).json({
+                        message: "Invalid new arrival value."
+                    });
+                }
 
+                updateData.isNewArrival = cleanValue;
             }
 
+            // FEATURED
 
-            /* FEATURED */
+            if (req.body.featured !== undefined) {
+                const cleanValue =
+                    parseBoolean(req.body.featured);
 
-            if (
-                req.body.featured !== undefined
-            ) {
+                if (cleanValue === null) {
+                    return res.status(400).json({
+                        message: "Invalid featured value."
+                    });
+                }
 
-                updateData.featured =
-                    Boolean(
-                        req.body.featured
-                    );
-
+                updateData.featured = cleanValue;
             }
 
+            // SALE
 
-            /* SALE */
+            if (req.body.sale !== undefined) {
+                const cleanValue =
+                    parseBoolean(req.body.sale);
 
-            if (
-                req.body.sale !== undefined
-            ) {
+                if (cleanValue === null) {
+                    return res.status(400).json({
+                        message: "Invalid sale value."
+                    });
+                }
 
-                updateData.sale =
-                    Boolean(
-                        req.body.sale
-                    );
-
+                updateData.sale = cleanValue;
             }
 
+            // UPDATE PRODUCT
 
-            /* UPDATE */
-
-            const product =
-                await Product.findByIdAndUpdate(
-                    req.params.id,
-                    updateData,
-                    {
-                        new: true,
-                        runValidators: true
-                    }
-                );
-
+            const product = await Product.findByIdAndUpdate(
+                req.params.id,
+                updateData,
+                {
+                    new: true,
+                    runValidators: true
+                }
+            );
 
             if (!product) {
-
                 return res.status(404).json({
-
-                    message:
-                        "Product not found."
-
+                    message: "Product not found."
                 });
-
             }
-
 
             console.log(
                 "PRODUCT UPDATED:",
-                product.name
+                product._id
             );
 
-
             return res.status(200).json({
+                success: true,
 
-                success:
-                    true,
+                message: "Product updated successfully.",
 
-                message:
-                    "Product updated successfully.",
-
-                product:
-                    product
-
+                product: normalizeProduct(product)
             });
-
         }
 
         catch (error) {
+            console.error("UPDATE PRODUCT ERROR:", error);
 
-            console.error(
-                "UPDATE PRODUCT ERROR:",
-                error
-            );
-
+            if (error.name === "ValidationError") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Product validation failed."
+                });
+            }
 
             return res.status(500).json({
-
-                success:
-                    false,
-
-                message:
-                    error.message ||
-                    "Failed to update product.",
-
-                error:
-                    error.name ||
-                    "UnknownError"
-
+                success: false,
+                message: "Failed to update product."
             });
-
         }
-
     }
 );
-
 
 /* =====================================================
    DELETE PRODUCT
@@ -950,94 +572,51 @@ router.delete(
     protect,
     adminOnly,
     async (req, res) => {
-
         try {
-
-            if (
-                !mongoose.Types.ObjectId.isValid(
-                    req.params.id
-                )
-            ) {
-
+            if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
                 return res.status(400).json({
-
-                    message:
-                        "Invalid product ID."
-
+                    message: "Invalid product ID."
                 });
-
             }
 
-
-            const product =
-                await Product.findById(
-                    req.params.id
-                );
-
+            const product = await Product.findById(
+                req.params.id
+            );
 
             if (!product) {
-
                 return res.status(404).json({
-
-                    message:
-                        "Product not found."
-
+                    message: "Product not found."
                 });
-
             }
-
 
             await Product.findByIdAndDelete(
                 req.params.id
             );
 
-
             console.log(
                 "PRODUCT DELETED:",
-                product.name
+                product._id
             );
 
-
             return res.status(200).json({
-
-                success:
-                    true,
-
-                message:
-                    "Product deleted successfully."
-
+                success: true,
+                message: "Product deleted successfully."
             });
-
         }
 
         catch (error) {
-
-            console.error(
-                "DELETE PRODUCT ERROR:",
-                error
-            );
-
+            console.error("DELETE PRODUCT ERROR:", error);
 
             return res.status(500).json({
-
-                success:
-                    false,
-
-                message:
-                    error.message ||
-                    "Failed to delete product."
-
+                success: false,
+                message: "Failed to delete product."
             });
-
         }
-
     }
 );
 
-
 /* =====================================================
-   EXPORT
+   EXPORT ROUTER
 ===================================================== */
 
-module.exports =
-    router;
+module.exports = router;

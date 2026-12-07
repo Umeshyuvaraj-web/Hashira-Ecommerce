@@ -512,25 +512,21 @@ img {
 }
 
 .mobile-menu nav a {
-    font-family: Georgia, serif;
+    font-family: "Playfair Display", serif;
 
-    font-size: 45px;
+    font-size: 32px;
+
+    letter-spacing: 2px;
 }
-
-
 /* =====================================================
-   HERO
+   HERO SECTION
 ===================================================== */
 
 .hero {
     position: relative;
-
     height: calc(100vh - 128px);
-
     min-height: 650px;
-
     overflow: hidden;
-
     color: white;
 }
 
@@ -539,13 +535,9 @@ img {
 .customize-background,
 .editorial-image {
     position: absolute;
-
     inset: 0;
-
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
 }
 
@@ -555,65 +547,49 @@ img {
 
 .hero-overlay {
     position: absolute;
-
     inset: 0;
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,0,0,0.70),
-            rgba(0,0,0,0.25),
-            rgba(0,0,0,0.08)
-        );
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.70),
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.08)
+    );
 
     z-index: 1;
 }
 
 .hero-content {
     position: absolute;
-
     z-index: 2;
-
     left: 8%;
-
     bottom: 9%;
-
     max-width: 900px;
 }
 
 .hero-label {
     font-size: 11px;
-
     letter-spacing: 5px;
-
     margin-bottom: 28px;
 }
 
 .hero h1 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(70px, 8vw, 125px);
-
     font-weight: 400;
-
     line-height: 0.88;
-
     letter-spacing: -3px;
-
     margin-bottom: 35px;
 }
 
 .hero-description {
     font-size: 14px;
-
     margin-bottom: 35px;
-
     max-width: 550px;
 }
 
 .hero-actions {
     display: flex;
-
     gap: 14px;
 }
 
@@ -621,20 +597,16 @@ img {
 .secondary-button,
 .dark-button {
     min-height: 58px;
-
     padding: 0 35px;
 
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 35px;
-
     border: 1px solid white;
 
     font-size: 10px;
-
     letter-spacing: 3px;
 
     transition: 0.25s ease;
@@ -642,30 +614,116 @@ img {
 
 .primary-button {
     background: white;
-
     color: #111;
-
     border-color: white;
 }
 
 .primary-button:hover {
     background: #111;
-
     color: white;
-
     border-color: #111;
 }
 
 .secondary-button {
     color: white;
-
     background: rgba(0,0,0,0.1);
 }
 
 .secondary-button:hover {
     background: white;
-
     color: #111;
+}
+
+
+/* =====================================================
+   HASHIRA HERO SHOWCASE
+===================================================== */
+
+.hero-showcase {
+    position: relative;
+    height: 85vh;
+    min-height: 650px;
+    background: #222;
+    overflow: hidden;
+}
+
+.hero-showcase-images {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.hero-model {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-model-men {
+    background-color: #454545;
+}
+
+.hero-model-women {
+    background-color: #777;
+}
+
+.hero-model-label {
+    position: absolute;
+    bottom: 30px;
+    left: 35px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: white;
+}
+
+.hero-showcase-shade {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,0.35);
+
+    z-index: 1;
+}
+
+.hero-showcase-content {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    max-width: 900px;
+
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-brand-word {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(45px, 8vw, 100px);
+    letter-spacing: 15px;
+    margin-bottom: 15px;
+}
+
+.hero-showcase-content h1 {
+    font-size: clamp(38px, 5vw, 75px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+}
+
+.hero-showcase-content .hero-description {
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+
+.hero-showcase-content .hero-actions {
+    justify-content: center;
 }
 
 
@@ -675,13 +733,9 @@ img {
 
 .collection-banner {
     position: relative;
-
     height: 80vh;
-
     min-height: 600px;
-
     overflow: hidden;
-
     color: white;
 }
 
@@ -691,26 +745,22 @@ img {
 
 .collection-overlay {
     position: absolute;
-
     inset: 0;
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,0,0,0.75),
-            rgba(0,0,0,0.15)
-        );
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.15)
+    );
 
     z-index: 1;
 }
 
 .collection-content {
     position: absolute;
-
     z-index: 2;
 
     left: 8%;
-
     top: 50%;
 
     transform: translateY(-50%);
@@ -718,96 +768,154 @@ img {
 
 .collection-content p {
     font-size: 10px;
-
     letter-spacing: 5px;
-
     margin-bottom: 25px;
 }
 
 .collection-content h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-weight: 400;
 
     font-size: clamp(80px, 11vw, 170px);
-
     line-height: 0.8;
-
     margin-bottom: 35px;
 }
 
 .collection-content a {
     font-size: 10px;
-
     letter-spacing: 4px;
-
     padding-bottom: 10px;
-
     border-bottom: 1px solid white;
 }
 
 
 /* =====================================================
-   PRODUCTS
+   MEN AND WOMEN CATEGORY SECTION
+===================================================== */
+
+.category-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+    padding: 15px;
+    background: #f7f7f5;
+}
+
+.category-card {
+    position: relative;
+
+    height: 650px;
+    min-height: 450px;
+
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+
+    color: white;
+    background: #555;
+}
+
+.category-background {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    transition: transform 0.7s ease;
+}
+
+.category-card:hover .category-background {
+    transform: scale(1.05);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.65),
+        transparent 65%
+    );
+}
+
+.category-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 45px;
+}
+
+.category-content span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.category-content h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 75px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.category-content strong {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* =====================================================
+   PRODUCTS SECTION
 ===================================================== */
 
 .products-section {
     padding: 110px 6%;
-
     background: #f7f7f5;
 }
 
 .section-heading {
     display: flex;
-
     align-items: flex-end;
-
     justify-content: space-between;
 
     gap: 30px;
-
     margin-bottom: 50px;
 }
 
 .section-label {
     font-size: 10px;
-
     letter-spacing: 5px;
-
     margin-bottom: 14px;
 }
 
 .section-heading h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(45px, 5vw, 70px);
-
     font-weight: 400;
 }
 
 .category-tabs {
     display: flex;
-
     gap: 25px;
 }
 
 .category-tab {
     border: none;
-
     background: transparent;
 
     font-size: 10px;
-
     letter-spacing: 4px;
 
     padding: 10px 0;
-
     position: relative;
 }
 
 .category-tab::after {
     content: "";
-
     position: absolute;
 
     bottom: 0;
@@ -817,7 +925,6 @@ img {
     height: 1px;
 
     background: #111;
-
     transition: 0.25s;
 }
 
@@ -841,7 +948,6 @@ img {
 
 .product-card {
     background: white;
-
     overflow: hidden;
 }
 
@@ -851,7 +957,6 @@ img {
     aspect-ratio: 0.78;
 
     background: #e8e8e8;
-
     overflow: hidden;
 }
 
@@ -860,7 +965,6 @@ img {
     height: 100%;
 
     object-fit: cover;
-
     display: block;
 
     transition: transform 0.5s ease;
@@ -870,6 +974,9 @@ img {
     transform: scale(1.04);
 }
 
+
+/* PRODUCT BADGES */
+
 .product-badges {
     position: absolute;
 
@@ -877,19 +984,19 @@ img {
     left: 15px;
 
     display: flex;
-
     gap: 5px;
 }
 
 .product-badge {
     background: white;
-
     padding: 8px 10px;
 
     font-size: 8px;
-
     letter-spacing: 2px;
 }
+
+
+/* ADD TO CART BUTTON */
 
 .add-cart {
     position: absolute;
@@ -898,19 +1005,15 @@ img {
     left: 15px;
 
     border: none;
-
     background: white;
-
     color: #111;
 
     padding: 14px 20px;
 
     font-size: 9px;
-
     letter-spacing: 2px;
 
     opacity: 0;
-
     transform: translateY(10px);
 
     transition: 0.25s;
@@ -918,9 +1021,11 @@ img {
 
 .product-card:hover .add-cart {
     opacity: 1;
-
     transform: translateY(0);
 }
+
+
+/* PRODUCT INFORMATION */
 
 .product-info {
     padding: 20px;
@@ -928,57 +1033,49 @@ img {
 
 .product-info .product-category {
     font-size: 9px;
-
     letter-spacing: 4px;
 
     color: #777;
-
     margin-bottom: 9px;
 }
 
 .product-info h3 {
     font-size: 15px;
-
     font-weight: 500;
-
     margin-bottom: 8px;
 }
 
 .product-info .product-type {
     color: #777;
-
     font-size: 11px;
-
     margin-bottom: 10px;
 }
 
 .product-price {
     font-size: 14px;
-
     font-weight: 500;
 }
 
 .product-stock {
     color: #777;
-
     font-size: 10px;
-
     margin-top: 8px;
 }
 
+
+/* =====================================================
+   PRODUCT LOADING
+===================================================== */
+
 .product-loading {
     grid-column: 1 / -1;
-
     min-height: 250px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     flex-direction: column;
-
     gap: 15px;
 }
 
@@ -987,7 +1084,6 @@ img {
     height: 25px;
 
     border: 2px solid #ddd;
-
     border-top-color: #111;
 
     border-radius: 50%;
@@ -1003,38 +1099,28 @@ img {
 
 .empty-products {
     display: none;
-
     text-align: center;
-
     padding: 100px 20px;
 }
 
 .empty-products h3 {
     font-family: Georgia, serif;
-
     font-size: 35px;
-
     font-weight: 400;
-
     margin-bottom: 10px;
 }
 
 .empty-products p {
     color: #777;
 }
-
-
 /* =====================================================
-   CUSTOMIZE
+   CUSTOMIZE SECTION
 ===================================================== */
 
 .customize-section {
     position: relative;
-
     min-height: 80vh;
-
     color: white;
-
     overflow: hidden;
 }
 
@@ -1044,45 +1130,58 @@ img {
 
 .customize-overlay {
     position: absolute;
-
     inset: 0;
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,0,0,0.72),
-            rgba(0,0,0,0.15)
-        );
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.72),
+        rgba(0,0,0,0.15)
+    );
 }
 
 .customize-content {
     position: relative;
-
     z-index: 2;
 
     padding: 120px 8%;
-
     max-width: 850px;
 }
 
 .customize-content h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(65px, 8vw, 120px);
-
     line-height: 0.85;
-
     font-weight: 400;
-
     margin-bottom: 30px;
 }
 
 .customize-content > p:not(.section-label) {
     max-width: 550px;
-
     line-height: 1.7;
-
     margin-bottom: 35px;
+}
+
+.customize-button {
+    min-height: 58px;
+    padding: 0 30px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+
+    background: white;
+    color: #111;
+    border: 1px solid white;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    transition: 0.3s;
+}
+
+.customize-button:hover {
+    background: transparent;
+    color: white;
 }
 
 
@@ -1092,9 +1191,7 @@ img {
 
 .custom-builder {
     display: none;
-
     padding: 110px 8%;
-
     background: #ebe7e1;
 }
 
@@ -1104,17 +1201,13 @@ img {
 
 .builder-heading {
     text-align: center;
-
     margin-bottom: 70px;
 }
 
 .builder-heading h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 65px;
-
     font-weight: 400;
-
     margin-bottom: 15px;
 }
 
@@ -1124,11 +1217,9 @@ img {
 
 .builder-layout {
     max-width: 1200px;
-
     margin: auto;
 
     display: grid;
-
     grid-template-columns: 1.15fr 0.85fr;
 
     gap: 70px;
@@ -1140,9 +1231,7 @@ img {
     background: #d9d4cc;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 }
 
@@ -1153,17 +1242,13 @@ img {
     border-radius: 25px 25px 12px 12px;
 
     background: #111;
-
     color: white;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     font-size: 22px;
-
     letter-spacing: 5px;
 
     transition: 0.3s;
@@ -1171,38 +1256,36 @@ img {
 
 .builder-controls {
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     gap: 12px;
 }
 
 .builder-controls label {
     font-size: 9px;
-
     letter-spacing: 4px;
-
     margin-top: 12px;
 }
 
 .builder-controls select,
-.builder-controls input {
+.builder-controls input,
+.builder-controls textarea {
     width: 100%;
 
     border: 1px solid #aaa;
-
     background: white;
 
     padding: 16px;
-
     outline: none;
+}
+
+.builder-controls textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
 .color-options {
     display: flex;
-
     gap: 12px;
 }
 
@@ -1211,7 +1294,6 @@ img {
     height: 42px;
 
     border-radius: 50%;
-
     border: 2px solid transparent;
 
     outline: 1px solid #aaa;
@@ -1219,7 +1301,6 @@ img {
 
 .color-option.active {
     outline: 2px solid #111;
-
     outline-offset: 3px;
 }
 
@@ -1227,34 +1308,80 @@ img {
     margin-top: 20px;
 
     background: #111;
-
     color: white;
 
-    border-color: #111;
+    border: 1px solid #111;
 
     width: 100%;
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 
 .dark-button:hover {
     background: white;
-
     color: #111;
+}
+
+.custom-upload-box {
+    padding: 20px;
+    border: 1px dashed #999;
+    background: rgba(255,255,255,0.5);
+}
+
+.custom-upload-box p {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.custom-upload-box small {
+    display: block;
+    color: #777;
+    margin-top: 8px;
+}
+
+.custom-image-preview-wrap {
+    margin-top: 15px;
+}
+
+.custom-image-preview-wrap img {
+    display: block;
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.remove-custom-image {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid #111;
+    background: transparent;
+    font-size: 10px;
+}
+
+.custom-upload-note {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.6;
 }
 
 
 /* =====================================================
-   ABOUT
+   ABOUT HASHIRA
 ===================================================== */
 
 .about-section {
     min-height: 550px;
-
     padding: 110px 8%;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     align-items: center;
 
     background: #f7f7f5;
@@ -1266,37 +1393,27 @@ img {
 
 .about-content h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(50px, 6vw, 90px);
-
     line-height: 0.95;
-
     font-weight: 400;
-
     margin-bottom: 30px;
 }
 
 .about-content > p:last-child {
     max-width: 550px;
-
     color: #555;
-
     line-height: 1.8;
 }
 
 .about-mark {
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 }
 
 .about-mark img {
     width: 250px;
-
     height: 250px;
-
     object-fit: contain;
 }
 
@@ -1307,11 +1424,8 @@ img {
 
 .editorial-section {
     position: relative;
-
     min-height: 650px;
-
     overflow: hidden;
-
     color: white;
 }
 
@@ -1321,23 +1435,23 @@ img {
 
 .editorial-text {
     position: relative;
-
     z-index: 2;
 
     padding: 120px 8%;
-
     max-width: 850px;
+}
+
+.editorial-text > p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
 }
 
 .editorial-text h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(65px, 8vw, 115px);
-
     line-height: 0.85;
-
     font-weight: 400;
-
     margin-bottom: 30px;
 }
 
@@ -1354,43 +1468,43 @@ img {
     padding: 90px 8%;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 
     gap: 80px;
-
     align-items: end;
 
     background: #eeeae4;
 }
 
+.newsletter-section > div > p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
 .newsletter-section h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 55px;
-
     font-weight: 400;
-
     margin-bottom: 15px;
 }
 
 .newsletter-section span {
     color: #666;
+    line-height: 1.7;
 }
 
 .newsletter-form {
     display: flex;
-
     border-bottom: 1px solid #111;
 }
 
 .newsletter-form input {
     flex: 1;
+    min-width: 0;
 
     border: none;
-
     background: transparent;
-
     outline: none;
 
     padding: 18px 0;
@@ -1398,11 +1512,9 @@ img {
 
 .newsletter-form button {
     border: none;
-
     background: transparent;
 
     font-size: 9px;
-
     letter-spacing: 2px;
 }
 
@@ -1413,19 +1525,15 @@ img {
 
 .footer {
     background: #111;
-
     color: white;
-
     padding: 75px 6% 25px;
 }
 
 .footer-top {
     display: grid;
-
     grid-template-columns: 2fr 1fr 1fr 1fr;
 
     gap: 50px;
-
     padding-bottom: 70px;
 
     border-bottom: 1px solid #333;
@@ -1436,7 +1544,6 @@ img {
     height: 70px;
 
     object-fit: contain;
-
     margin-bottom: 20px;
 
     filter: grayscale(1) brightness(0) invert(1);
@@ -1444,40 +1551,31 @@ img {
 
 .footer-brand p {
     color: #999;
-
     line-height: 1.7;
-
     max-width: 260px;
 }
 
 .footer-column {
     display: flex;
-
     flex-direction: column;
-
     gap: 14px;
 }
 
 .footer-column h3 {
     font-size: 9px;
-
     letter-spacing: 4px;
-
     margin-bottom: 10px;
 }
 
 .footer-column a,
 .footer-column button {
     border: none;
-
     background: transparent;
 
     color: #999;
-
     text-align: left;
 
     font-size: 11px;
-
     padding: 0;
 }
 
@@ -1490,40 +1588,29 @@ img {
     padding-top: 25px;
 
     display: flex;
-
     justify-content: space-between;
 
     color: #777;
-
     font-size: 9px;
-
     letter-spacing: 1px;
 }
 
 .footer-bottom div {
     display: flex;
-
     gap: 25px;
 }
-
-
 /* =====================================================
    QUICK VIEW
 ===================================================== */
 
 .quick-view-overlay {
     position: fixed;
-
     inset: 0;
-
     background: rgba(0,0,0,0.65);
-
     z-index: 5500;
 
     display: none;
-
     align-items: center;
-
     justify-content: center;
 
     padding: 30px;
@@ -1537,38 +1624,30 @@ img {
     position: relative;
 
     width: min(950px, 100%);
-
     max-height: 90vh;
-
     overflow: auto;
 
     background: white;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 }
 
 .quick-close {
     position: absolute;
-
     top: 15px;
     right: 18px;
-
     z-index: 2;
 
     border: none;
-
     background: white;
-
     font-size: 25px;
+    cursor: pointer;
 }
 
 .quick-image {
     min-height: 550px;
-
     background-size: cover;
-
     background-position: center;
 }
 
@@ -1578,100 +1657,78 @@ img {
 
 .quick-category {
     font-size: 9px;
-
     letter-spacing: 4px;
-
     color: #777;
 }
 
 .quick-info h2 {
     font-family: Georgia, serif;
-
     font-size: 45px;
-
     font-weight: 400;
-
     margin: 15px 0;
 }
 
 .quick-price {
     font-size: 16px;
-
     margin-bottom: 25px;
 }
 
 .quick-description {
     color: #666;
-
     line-height: 1.7;
-
     margin-bottom: 35px;
 }
 
 .size-selection > span {
     font-size: 9px;
-
     letter-spacing: 3px;
 }
 
 #quickSizes {
     display: flex;
-
     gap: 8px;
-
     margin-top: 12px;
-
     margin-bottom: 25px;
 }
 
 .size-button {
     min-width: 42px;
-
     padding: 10px;
 
     background: white;
-
     border: 1px solid #bbb;
+    cursor: pointer;
 }
 
 .size-button.active {
     background: #111;
-
     color: white;
-
     border-color: #111;
 }
 
 .quick-add {
     width: 100%;
-
     min-height: 55px;
 
     border: 1px solid #111;
-
     background: #111;
-
     color: white;
 
     letter-spacing: 2px;
+    cursor: pointer;
 }
-
-
 /* =====================================================
    CART DRAWER
 ===================================================== */
 
 .drawer-overlay {
     position: fixed;
-
     inset: 0;
 
     background: rgba(0,0,0,0.55);
-
     z-index: 4000;
 
     opacity: 0;
-
     visibility: hidden;
 
     transition: 0.3s;
@@ -1679,30 +1736,24 @@ img {
 
 .drawer-overlay.show {
     opacity: 1;
-
     visibility: visible;
 }
 
 .cart-drawer {
     position: fixed;
-
     top: 0;
     right: 0;
 
     width: min(520px, 100%);
-
     height: 100vh;
 
     background: white;
-
     z-index: 4500;
 
     display: flex;
-
     flex-direction: column;
 
     transform: translateX(100%);
-
     transition: transform 0.35s ease;
 }
 
@@ -1712,13 +1763,10 @@ img {
 
 .drawer-header {
     height: 95px;
-
     padding: 0 28px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     border-bottom: 1px solid #eee;
@@ -1726,25 +1774,20 @@ img {
 
 .drawer-header h2 {
     font-family: Georgia, serif;
-
     font-size: 28px;
-
     font-weight: 400;
 }
 
 .drawer-header button {
     border: none;
-
     background: transparent;
-
     font-size: 28px;
+    cursor: pointer;
 }
 
 .cart-items {
     flex: 1;
-
     overflow-y: auto;
-
     padding: 25px;
 }
 
@@ -1752,39 +1795,30 @@ img {
     min-height: 250px;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 20px;
-
     color: #777;
 }
 
 .empty-cart button {
     border: 1px solid #111;
-
     background: white;
 
     padding: 13px 20px;
-
     font-size: 9px;
-
     letter-spacing: 2px;
+    cursor: pointer;
 }
 
 .cart-item {
     display: grid;
-
     grid-template-columns: 95px 1fr auto;
 
     gap: 15px;
-
     padding-bottom: 22px;
-
     margin-bottom: 22px;
 
     border-bottom: 1px solid #eee;
@@ -1795,33 +1829,25 @@ img {
     height: 120px;
 
     object-fit: cover;
-
     background: #eee;
 }
 
 .cart-item-info h3 {
     font-size: 13px;
-
     font-weight: 500;
-
     margin-bottom: 8px;
 }
 
 .cart-item-info p {
     font-size: 10px;
-
     color: #777;
-
     margin-bottom: 7px;
 }
 
 .cart-quantity {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     margin-top: 15px;
 }
 
@@ -1830,37 +1856,30 @@ img {
     height: 26px;
 
     border: 1px solid #ccc;
-
     background: white;
+    cursor: pointer;
 }
 
 .remove-item {
     border: none;
-
     background: transparent;
-
     font-size: 18px;
-
-    align-self: start;
+    cursor: pointer;
 }
 
 .cart-footer {
     border-top: 1px solid #ddd;
-
     padding: 25px;
 }
 
 .cart-total {
     display: flex;
-
     justify-content: space-between;
-
     margin-bottom: 20px;
 }
 
 .cart-total span {
     font-size: 10px;
-
     letter-spacing: 3px;
 }
 
@@ -1870,44 +1889,34 @@ img {
 
 .checkout-button {
     width: 100%;
-
     min-height: 55px;
 
     border: 1px solid #111;
-
     background: #111;
-
     color: white;
 
     letter-spacing: 3px;
-
     font-size: 9px;
+    cursor: pointer;
 }
 
 .checkout-button:hover {
     background: white;
-
     color: #111;
 }
-
-
 /* =====================================================
    CHECKOUT
 ===================================================== */
 
 .checkout-overlay {
     position: fixed;
-
     inset: 0;
 
     z-index: 6000;
-
     background: rgba(0,0,0,0.65);
 
     display: none;
-
     align-items: center;
-
     justify-content: center;
 
     padding: 25px;
@@ -1921,27 +1930,22 @@ img {
     position: relative;
 
     width: min(600px, 100%);
-
     max-height: 92vh;
-
     overflow-y: auto;
 
     background: white;
-
     padding: 50px;
 }
 
 .checkout-close {
     position: absolute;
-
     right: 20px;
     top: 15px;
 
     border: none;
-
     background: transparent;
-
     font-size: 28px;
+    cursor: pointer;
 }
 
 .checkout-heading {
@@ -1950,39 +1954,30 @@ img {
 
 .checkout-heading h2 {
     font-family: Georgia, serif;
-
     font-size: 50px;
-
     font-weight: 400;
-
     margin-bottom: 10px;
 }
 
 .checkout-heading > p:last-child {
     color: #777;
-
     font-size: 13px;
 }
 
 .checkout-form {
     display: flex;
-
     flex-direction: column;
-
     gap: 18px;
 }
 
 .checkout-field {
     display: flex;
-
     flex-direction: column;
-
     gap: 8px;
 }
 
 .checkout-field label {
     font-size: 9px;
-
     letter-spacing: 3px;
 }
 
@@ -1991,11 +1986,9 @@ img {
     width: 100%;
 
     border: 1px solid #bbb;
-
     outline: none;
 
     padding: 14px;
-
     resize: vertical;
 }
 
@@ -2008,7 +2001,6 @@ img {
     margin-top: 15px;
 
     border-top: 1px solid #ddd;
-
     border-bottom: 1px solid #ddd;
 
     padding: 20px 0;
@@ -2016,11 +2008,9 @@ img {
 
 .checkout-summary > div {
     display: flex;
-
     justify-content: space-between;
 
     padding: 7px 0;
-
     font-size: 11px;
 }
 
@@ -2030,19 +2020,15 @@ img {
 
 .checkout-grand-total {
     margin-top: 10px;
-
     padding-top: 15px !important;
 
     border-top: 1px solid #eee;
-
     font-size: 15px !important;
 }
 
 .checkout-message {
     min-height: 20px;
-
     font-size: 11px;
-
     color: #b00020;
 }
 
@@ -2052,76 +2038,61 @@ img {
 
 .place-order-button {
     width: 100%;
-
     min-height: 55px;
 
     background: #111;
-
     color: white;
 
     border: 1px solid #111;
-
     letter-spacing: 3px;
-
     font-size: 9px;
+
+    cursor: pointer;
 }
 
 .place-order-button:disabled {
     opacity: 0.6;
-
     cursor: not-allowed;
 }
-
-
 /* =====================================================
-   TOAST
+   TOAST NOTIFICATION
 ===================================================== */
 
 .toast {
     position: fixed;
-
     right: 25px;
     bottom: 25px;
 
     z-index: 8000;
 
     background: #111;
-
     color: white;
 
     padding: 15px 22px;
 
     font-size: 10px;
-
     letter-spacing: 1px;
 
     opacity: 0;
-
     visibility: hidden;
 
     transform: translateY(15px);
-
     transition: 0.25s;
 }
 
 .toast.show {
     opacity: 1;
-
     visibility: visible;
-
     transform: translateY(0);
 }
-
-
 /* =====================================================
-   RESPONSIVE
+   TABLET RESPONSIVE
 ===================================================== */
 
 @media (max-width: 1100px) {
 
     .header-inner {
         grid-template-columns: 100px 1fr 200px;
-
         padding: 0 30px;
     }
 
@@ -2135,7 +2106,6 @@ img {
 
     .builder-layout {
         grid-template-columns: 1fr;
-
         max-width: 800px;
     }
 
@@ -2147,8 +2117,6 @@ img {
         grid-template-columns: 1.5fr 1fr 1fr 1fr;
     }
 }
-
-
 @media (max-width: 850px) {
 
     .main-header {
@@ -2157,9 +2125,7 @@ img {
 
     .header-inner {
         display: grid;
-
         grid-template-columns: 45px 1fr auto;
-
         padding: 0 20px;
     }
 
@@ -2173,7 +2139,6 @@ img {
 
     .logo {
         justify-content: center;
-
         width: 100%;
     }
 
@@ -2192,20 +2157,17 @@ img {
 
     .hero {
         height: calc(100vh - 111px);
-
         min-height: 600px;
     }
 
     .hero-content {
         left: 25px;
         right: 25px;
-
         bottom: 45px;
     }
 
     .hero h1 {
         font-size: 62px;
-
         letter-spacing: -2px;
     }
 
@@ -2227,26 +2189,22 @@ img {
 
     .section-heading {
         flex-direction: column;
-
         align-items: flex-start;
     }
 
     .product-grid {
         grid-template-columns: repeat(2, 1fr);
-
         gap: 15px;
     }
 
     .add-cart {
         opacity: 1;
-
         transform: none;
     }
 
     .about-section,
     .newsletter-section {
         grid-template-columns: 1fr;
-
         gap: 50px;
     }
 
@@ -2256,7 +2214,6 @@ img {
 
     .footer-bottom {
         flex-direction: column;
-
         gap: 20px;
     }
 
@@ -2276,13 +2233,10 @@ img {
         padding: 35px 25px;
     }
 }
-
-
 @media (max-width: 520px) {
 
     .announcement {
         font-size: 8px;
-
         letter-spacing: 1px;
     }
 
@@ -2317,7 +2271,6 @@ img {
 
     .category-tabs {
         width: 100%;
-
         justify-content: space-between;
     }
 
@@ -2359,9 +2312,23 @@ img {
         width: 80px;
         height: 105px;
     }
+
+    .quick-view-overlay {
+        padding: 12px;
+    }
+
+    .quick-info {
+        padding: 25px;
+    }
+
+    .checkout-modal {
+        padding: 35px 18px;
+    }
+
+    .checkout-heading h2 {
+        font-size: 38px;
+    }
 }
-
-
 /* =====================================================
    REDUCED MOTION
 ===================================================== */
@@ -2372,179 +2339,630 @@ img {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-
         animation-duration: 0.01ms !important;
-
         animation-iteration-count: 1 !important;
-
         transition-duration: 0.01ms !important;
     }
 }
-/* =========================================
-   CHECKOUT - REDUCE PRODUCT IMAGE SIZE
-   ========================================= */
+/* =====================================================
+   CHECKOUT PRODUCT IMAGE
+===================================================== */
 
-.checkout-summary img {
-    width: 100%;
-    max-width: 360px;
-    height: 380px;
+.checkout-summary img,
+.checkout-product-image img,
+.checkout-right img {
+    width: 180px;
+    height: 230px;
+    max-width: 180px;
+
     object-fit: cover;
     display: block;
-    margin: 0 auto;
+
+    margin: 0 auto 20px;
 }
 
-/* If your summary uses a product image container */
 .checkout-product-image {
-    max-width: 360px;
-    max-height: 380px;
+    width: 180px;
+    height: 230px;
     overflow: hidden;
     margin: 0 auto;
 }
 
 .checkout-product-image img {
     width: 100%;
-    height: 380px;
-    object-fit: cover;
+    height: 100%;
 }
 
-/* Desktop checkout layout */
-@media (min-width: 900px) {
-    .checkout-right img {
-        max-width: 360px;
-        height: 380px;
-        object-fit: cover;
-    }
-}
-
-/* Tablet */
-@media (max-width: 899px) {
-    .checkout-summary img,
-    .checkout-product-image img,
-    .checkout-right img {
-        max-width: 300px;
-        height: 320px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .checkout-summary img,
-    .checkout-product-image img,
-    .checkout-right img {
-        width: 100%;
-        max-width: 260px;
-        height: 280px;
-    }
-}
-.checkout-summary img,
-.checkout-product-image img,
-.checkout-right img {
-    width: 320px;
-    height: 340px;
-    object-fit: cover;
-    margin: 0 auto;
-}
-/* =========================================================
-   HASHIRA CHECKOUT - SMALLER RIGHT PRODUCT IMAGE
-   ========================================================= */
-
-/* Right side of checkout */
-body:has(.checkout-page) .checkout-page img,
-body:has(.order-summary) .order-summary img,
-body:has(.checkout-summary) .checkout-summary img {
-    width: 280px !important;
-    height: 330px !important;
-    max-width: 280px !important;
-    max-height: 330px !important;
-    object-fit: cover !important;
-    display: block !important;
-    margin: 0 auto !important;
-}
-
-/* Catch the product image regardless of its class */
-body:has(.checkout-page) .right img,
-body:has(.order-summary) .right img,
-body:has(.checkout-summary) .right img {
-    width: 280px !important;
-    height: 330px !important;
-    max-width: 280px !important;
-    max-height: 330px !important;
-    object-fit: cover !important;
-}
-
-/* Prevent the image container from stretching */
-body:has(.checkout-page) .order-summary,
-body:has(.checkout-summary) .order-summary {
-    overflow: hidden !important;
-}
-
-/* Desktop */
-@media (min-width: 1000px) {
-    body:has(.checkout-page) img {
-        width: 280px !important;
-        height: 330px !important;
-        max-width: 280px !important;
-        object-fit: cover !important;
-    }
-}
-/* =========================================================
-   CHECKOUT - FIX PRODUCT IMAGE SIZE
-   ========================================================= */
-
-/* Product image inside checkout order summary */
-.checkout-summary img,
-.order-summary img,
-.your-bag img,
-.cart-summary img,
-.checkout-right img {
-    width: 180px !important;
-    height: 230px !important;
-    max-width: 180px !important;
-    max-height: 230px !important;
-    object-fit: cover !important;
-    display: block !important;
-    margin: 0 auto 20px auto !important;
-}
-
-/* Stop any parent from forcing the image to full width */
-.checkout-summary,
-.order-summary,
-.your-bag,
-.cart-summary,
-.checkout-right {
-    overflow: hidden !important;
-}
-
-/* If the product image is inside a product/card element */
-.checkout-summary .product-image,
-.order-summary .product-image,
-.cart-summary .product-image {
-    width: 180px !important;
-    height: 230px !important;
-    max-width: 180px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.checkout-summary .product-image img,
-.order-summary .product-image img,
-.cart-summary .product-image img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    object-fit: cover !important;
-}
-
-/* Mobile */
 @media (max-width: 768px) {
+
     .checkout-summary img,
-    .order-summary img,
-    .your-bag img,
-    .cart-summary img,
+    .checkout-product-image img,
     .checkout-right img {
-        width: 140px !important;
-        height: 180px !important;
-        max-width: 140px !important;
-        max-height: 180px !important;
+        width: 140px;
+        height: 180px;
+        max-width: 140px;
     }
+}
+/* ==========================================
+   HASHIRA – PREMIUM LUXURY HERO REDESIGN
+========================================== */
+
+.hero.hero-showcase {
+    position: relative;
+    width: 100%;
+    height: 780px;
+    min-height: 650px;
+    overflow: hidden;
+    background: #171717;
+    color: white;
+}
+
+/* Split fashion backgrounds */
+
+.hero-showcase .hero-showcase-images {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.hero-showcase .hero-model {
+    position: relative;
+    background-size: cover !important;
+    background-position: center !important;
+    transition: transform 1s ease;
+}
+
+/* Men's fashion image */
+
+.hero-showcase .hero-model-men {
+    background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.35)),
+        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200") !important;
+}
+
+/* Women's fashion image */
+
+.hero-showcase .hero-model-women {
+    background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.35)),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200") !important;
+}
+
+/* Image hover effect */
+
+.hero-showcase:hover .hero-model {
+    transform: scale(1.025);
+}
+
+/* Dark cinematic overlay */
+
+.hero-showcase .hero-showcase-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.12),
+            rgba(0,0,0,.35)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.55),
+            transparent 65%
+        );
+}
+
+/* Main hero content */
+
+.hero-showcase .hero-showcase-content {
+    position: absolute;
+    z-index: 3;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    max-width: 1000px;
+
+    text-align: center;
+    color: white;
+}
+
+/* Collection label */
+
+.hero-showcase .hero-label {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 7px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    color: #e8dfd2;
+}
+
+/* HASHIRA brand name */
+
+.hero-showcase .hero-brand-word {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(65px, 10vw, 130px);
+    font-weight: 400;
+
+    letter-spacing: 15px;
+    line-height: 1;
+
+    margin-bottom: 22px;
+    color: white;
+}
+
+/* Main heading */
+
+.hero-showcase .hero-showcase-content h1 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 400;
+
+    line-height: 1.12;
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+    color: white;
+}
+
+/* Description */
+
+.hero-showcase .hero-description {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 2;
+
+    color: #eee;
+    margin-bottom: 38px;
+}
+
+/* Buttons */
+
+.hero-showcase .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.hero-showcase .primary-button,
+.hero-showcase .secondary-button {
+    min-width: 220px;
+    min-height: 58px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 0 25px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    text-decoration: none;
+    transition: all .35s ease;
+}
+
+.hero-showcase .primary-button {
+    background: white;
+    color: #111;
+    border: 1px solid white;
+}
+
+.hero-showcase .primary-button:hover {
+    background: #b99b75;
+    border-color: #b99b75;
+    color: white;
+}
+
+.hero-showcase .secondary-button {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+.hero-showcase .secondary-button:hover {
+    background: white;
+    color: #111;
+}
+
+/* Men and women labels */
+
+.hero-showcase .hero-model-label {
+    position: absolute;
+    bottom: 35px;
+    left: 35px;
+
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: white;
+
+    z-index: 3;
+}
+
+.hero-showcase .hero-model-women .hero-model-label {
+    left: auto;
+    right: 35px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .hero.hero-showcase {
+        height: 700px;
+        min-height: 600px;
+    }
+
+    .hero-showcase .hero-brand-word {
+        font-size: 75px;
+        letter-spacing: 9px;
+    }
+
+    .hero-showcase .hero-showcase-content h1 {
+        font-size: 45px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+
+    .hero.hero-showcase {
+        height: 680px;
+        min-height: 600px;
+    }
+
+    .hero-showcase .hero-showcase-images {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-showcase .hero-brand-word {
+        font-size: 45px;
+        letter-spacing: 6px;
+    }
+
+    .hero-showcase .hero-showcase-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-showcase .hero-label {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+
+    .hero-showcase .hero-description {
+        font-size: 11px;
+    }
+
+    .hero-showcase .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-showcase .primary-button,
+    .hero-showcase .secondary-button {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .hero-showcase .hero-model-label {
+        font-size: 7px;
+        letter-spacing: 2px;
+        bottom: 18px;
+    }
+}
+/* =====================================================
+   HASHIRA - PREMIUM MEN & WOMEN COLLECTIONS
+===================================================== */
+
+.category-section {
+    width: 100%;
+    padding: 90px 5%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+
+    background: #f7f5f1;
+}
+
+
+/* COLLECTION CARD */
+
+.category-card {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    height: 650px;
+
+    overflow: hidden;
+
+    color: white;
+    text-decoration: none;
+
+    background: #222;
+}
+
+
+/* COLLECTION IMAGE */
+
+.category-background {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform 1s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.category-card:hover .category-background {
+    transform: scale(1.08);
+}
+
+
+/* DARK OVERLAY */
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.78) 0%,
+        rgba(0,0,0,0.25) 45%,
+        rgba(0,0,0,0.05) 100%
+    );
+
+    transition: background 0.4s ease;
+}
+
+.category-card:hover .category-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.12)
+    );
+}
+
+
+/* TEXT CONTENT */
+
+.category-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 55px;
+
+    width: 100%;
+
+    color: white;
+}
+
+
+/* SMALL LABEL */
+
+.category-content span {
+    display: block;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+
+    color: #eee;
+}
+
+
+/* MEN / WOMEN TITLE */
+
+.category-content h2 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: clamp(65px, 8vw, 110px);
+
+    font-weight: 400;
+
+    line-height: 0.9;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+
+    color: white;
+
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover .category-content h2 {
+    transform: translateX(10px);
+}
+
+
+/* EXPLORE BUTTON */
+
+.category-content strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid white;
+
+    transition: gap 0.3s ease;
+}
+
+.category-card:hover .category-content strong {
+    gap: 35px;
+}
+
+
+/* MEN CARD */
+
+.men-card {
+    background-color: #282522;
+}
+
+
+/* WOMEN CARD */
+
+.women-card {
+    background-color: #d2c7bd;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .category-section {
+        padding: 60px 4%;
+        gap: 15px;
+    }
+
+    .category-card {
+        height: 520px;
+    }
+
+    .category-content {
+        padding: 30px;
+    }
+
+    .category-content h2 {
+        font-size: 65px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .category-section {
+        grid-template-columns: 1fr;
+        padding: 35px 18px;
+        gap: 20px;
+    }
+
+    .category-card {
+        height: 500px;
+    }
+
+    .category-content {
+        padding: 30px;
+    }
+
+    .category-content h2 {
+        font-size: 75px;
+    }
+
+}
+/* ==========================================
+   HASHIRA FIXED HERO IMAGES
+========================================== */
+
+.hero-showcase .hero-model-men {
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,0.15),
+            rgba(0,0,0,0.30)
+        ),
+        url("https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90") !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+
+.hero-showcase .hero-model-women {
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,0.15),
+            rgba(0,0,0,0.30)
+        ),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90") !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+
+/* ==========================================
+   COLLECTION IMAGES
+========================================== */
+
+#menBackground,
+#womenBackground,
+#customizeBackground,
+#editorialBackground {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+
+/* MEN IMAGE */
+
+#menBackground {
+    background-color: #292929;
+}
+
+
+/* WOMEN IMAGE */
+
+#womenBackground {
+    background-color: #c5b8ad;
+}
+
+
+/* CUSTOMIZATION IMAGE */
+
+#customizeBackground {
+    background-color: #292929;
+}
+
+
+/* EDITORIAL IMAGE */
+
+#editorialBackground {
+    background-color: #555;
 }
